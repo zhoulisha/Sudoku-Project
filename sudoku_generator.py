@@ -44,6 +44,7 @@ class SudokuGenerator:
     def print_board(self):
         pass
 
+#Work done by Taliya!
     '''
 	Determines if num is contained in the specified row (horizontal) of the board
     If num is already in the specified row, return False. Otherwise, return True
@@ -55,7 +56,9 @@ class SudokuGenerator:
 	Return: boolean
     '''
     def valid_in_row(self, row, num):
-        pass
+        if num in self.board[row]:
+            return False
+        return True
 
     '''
 	Determines if num is contained in the specified column (vertical) of the board
@@ -68,7 +71,10 @@ class SudokuGenerator:
 	Return: boolean
     '''
     def valid_in_col(self, col, num):
-        pass
+        for row in self.board:
+            if num == self.board[row][col]:
+                return False
+        return True
 
     '''
 	Determines if num is contained in the 3x3 box specified on the board
@@ -83,8 +89,12 @@ class SudokuGenerator:
 	Return: boolean
     '''
     def valid_in_box(self, row_start, col_start, num):
-        pass
-    
+        for row in self.board[row_start:row_start+3]:
+            for box in row[col_start:col_start+3]:
+                if num == box:
+                    return False
+        return True
+
     '''
     Determines if it is valid to enter num at (row, col) in the board
     This is done by checking that num is unused in the appropriate, row, column, and box
@@ -96,7 +106,15 @@ class SudokuGenerator:
 	Return: boolean
     '''
     def is_valid(self, row, col, num):
-        pass
+        row_valid = self.valid_in_row(row, num)
+        col_valid = self.valid_in_col(col, num)
+        row_start = row - (row % 3)
+        col_start = col - (col % 3)
+        box_valid = self.valid_in_box(row_start, col_start, num)
+        if row_valid and col_valid and box_valid:
+            return True
+        else:
+            return False
 
     '''
     Fills the specified 3x3 box with values
