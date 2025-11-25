@@ -1,4 +1,4 @@
-import math, random
+import math, random, pygame
 
 """
 This was adapted from a GeeksforGeeks article "Program for Sudoku Generator" by Aarti_Rathi and Ankur Trisal
@@ -61,7 +61,7 @@ class SudokuGenerator:
     '''
 
     def valid_in_row(self, row, num):
-        if num in self.board[row]:
+        if num in self.board[row]: #parses through the specific row
             return False
         return True
 
@@ -78,7 +78,7 @@ class SudokuGenerator:
 
     def valid_in_col(self, col, num):
         for row in self.board:
-            if num == self.board[row][col]:
+            if num == self.board[row][col]: #checks the specific col in every row
                 return False
         return True
 
@@ -96,8 +96,8 @@ class SudokuGenerator:
     '''
 
     def valid_in_box(self, row_start, col_start, num):
-        for row in self.board[row_start:row_start + 3]:
-            for box in row[col_start:col_start + 3]:
+        for row in self.board[row_start:row_start + 3]: #parses through row_start to 2 rows after
+            for box in row[col_start:col_start + 3]: #goes through every box within the col parameter
                 if num == box:
                     return False
         return True
@@ -116,10 +116,10 @@ class SudokuGenerator:
     def is_valid(self, row, col, num):
         row_valid = self.valid_in_row(row, num)
         col_valid = self.valid_in_col(col, num)
-        row_start = row - (row % 3)
-        col_start = col - (col % 3)
+        row_start = row - (row % 3) #uses mod to see how for the given row is from row_start
+        col_start = col - (col % 3) #same method for finding col_start
         box_valid = self.valid_in_box(row_start, col_start, num)
-        if row_valid and col_valid and box_valid:
+        if row_valid and col_valid and box_valid: #if all return True, then it's valid
             return True
         else:
             return False
@@ -278,8 +278,14 @@ class Board:
         # Marks the cell at (row, col) in the board as the current selected cell.Once a cell has been selected, the user can edit its value or sketched value.
 
     def click(self, x, y):
-        pass
-        # If a tuple of (x,y) coordinates is within the displayed board,this function returns a tuple of the (row, col) of the cell which was clicked. Otherwise, this function returns None.
+        """# If a tuple of (x,y) coordinates is within the displayed board,this function returns a tuple of the
+                (row, col) of the cell which was clicked. Otherwise, this function returns None."""
+        if (0 < x < 288) and (0 < y < 288):  # CHANGE 288 TO THE BOARD DIMENSIONS
+            row = x // 9 #9 rows and columns; will add a row or col at the grid line
+            col = y // 9
+            coordinate = (row, col)
+            return coordinate
+        return None
 
     def clear(self):
         pass
