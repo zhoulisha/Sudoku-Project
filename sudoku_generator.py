@@ -136,7 +136,13 @@ class SudokuGenerator:
     '''
 
     def fill_box(self, row_start, col_start):
-        pass
+        nums = list(range(1, self.row_length + 1))
+        random.shuffle(nums)
+        index = 0
+        for r in range(3): #loops through 3 rows
+            for c in range(3): #loops through 3 columns
+                self.board[row_start + r][col_start + c] = nums[index] #places the next number into the correct spot
+                index += 1 #moves onto the next
 
     '''
     Fills the three boxes along the main diagonal of the board
@@ -147,7 +153,8 @@ class SudokuGenerator:
     '''
 
     def fill_diagonal(self):
-        pass
+        for i in range(0, self.row_length, self.box_length):
+            self.fill_box(i, i)
 
     '''
     DO NOT CHANGE
