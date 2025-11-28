@@ -1,4 +1,4 @@
-import math, random
+import math, random, pygame
 
 """
 This was adapted from a GeeksforGeeks article "Program for Sudoku Generator" by Aarti_Rathi and Ankur Trisal
@@ -24,9 +24,13 @@ class SudokuGenerator:
 	None
     '''
 
-    def __init__(self, row_length, removed_cells):
-        pass
+    # done by Sara !
 
+    def __init__(self, row_length, removed_cells):
+        self.row_length = row_length
+        self.removed_cells = removed_cells
+        self.board = [[0 for col in range(row_length)] for row in range(row_length)]
+        self.box_length = row_length ** .5
     '''
 	Returns a 2D python list of numbers which represents the board
 
@@ -35,7 +39,7 @@ class SudokuGenerator:
     '''
 
     def get_board(self):
-        pass
+       return self.board
 
     '''
 	Displays the board to the console
@@ -46,7 +50,8 @@ class SudokuGenerator:
     '''
 
     def print_board(self):
-        pass
+        for i in range(9):
+            print(self.board[i])
 
     # Work done by Taliya!
     '''
@@ -216,7 +221,13 @@ class SudokuGenerator:
     '''
 
     def remove_cells(self):
-        pass
+        removed = 0
+        while removed < self.removed_cells:
+            row = random.randint(0, self.row_length -1)
+            col = random.randint(0, self.row_length -1)
+            if self.board[row][col] != 0:
+                self.board[row][col] = 0
+            removed += 1
 
 
 '''
@@ -266,7 +277,12 @@ class Cell:
 class Board:
     # This class represents an entire Sudoku board. A Board object has 81 Cell objects.
     def __init__(self, width, height, screen, difficulty):
-        pass
+        self.width = width
+        self.height = height
+        self.screen = screen
+        self.difficulty = difficulty
+        self.rows = 9
+        self.cols = 9
 
     # Constructor for the Board class.screen is a window from PyGame.difficulty is a variable to indicate if the user chose easy medium, or hard.
     def draw(self):
