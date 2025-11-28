@@ -66,7 +66,7 @@ class SudokuGenerator:
     '''
 
     def valid_in_row(self, row, num):
-        if num in self.board[row]:
+        if num in self.board[row]: #parses through the specific row
             return False
         return True
 
@@ -83,7 +83,7 @@ class SudokuGenerator:
 
     def valid_in_col(self, col, num):
         for row in self.board:
-            if num == self.board[row][col]:
+            if num == self.board[row][col]: #checks the specific col in every row
                 return False
         return True
 
@@ -101,8 +101,8 @@ class SudokuGenerator:
     '''
 
     def valid_in_box(self, row_start, col_start, num):
-        for row in self.board[row_start:row_start + 3]:
-            for box in row[col_start:col_start + 3]:
+        for row in self.board[row_start:row_start + 3]: #parses through row_start to 2 rows after
+            for box in row[col_start:col_start + 3]: #goes through every box within the col parameter
                 if num == box:
                     return False
         return True
@@ -121,10 +121,10 @@ class SudokuGenerator:
     def is_valid(self, row, col, num):
         row_valid = self.valid_in_row(row, num)
         col_valid = self.valid_in_col(col, num)
-        row_start = row - (row % 3)
-        col_start = col - (col % 3)
+        row_start = row - (row % 3) #uses mod to see how for the given row is from row_start
+        col_start = col - (col % 3) #same method for finding col_start
         box_valid = self.valid_in_box(row_start, col_start, num)
-        if row_valid and col_valid and box_valid:
+        if row_valid and col_valid and box_valid: #if all return True, then it's valid
             return True
         else:
             return False
@@ -141,7 +141,13 @@ class SudokuGenerator:
     '''
 
     def fill_box(self, row_start, col_start):
-        pass
+        nums = list(range(1, self.row_length + 1))
+        random.shuffle(nums)
+        index = 0
+        for r in range(3): #loops through 3 rows
+            for c in range(3): #loops through 3 columns
+                self.board[row_start + r][col_start + c] = nums[index] #places the next number into the correct spot
+                index += 1 #moves onto the next
 
     '''
     Fills the three boxes along the main diagonal of the board
@@ -152,7 +158,8 @@ class SudokuGenerator:
     '''
 
     def fill_diagonal(self):
-        pass
+        for i in range(0, self.row_length, self.box_length):
+            self.fill_box(i, i)
 
     '''
     DO NOT CHANGE
@@ -294,8 +301,14 @@ class Board:
         # Marks the cell at (row, col) in the board as the current selected cell.Once a cell has been selected, the user can edit its value or sketched value.
 
     def click(self, x, y):
-        pass
-        # If a tuple of (x,y) coordinates is within the displayed board,this function returns a tuple of the (row, col) of the cell which was clicked. Otherwise, this function returns None.
+        """# If a tuple of (x,y) coordinates is within the displayed board,this function returns a tuple of the
+                (row, col) of the cell which was clicked. Otherwise, this function returns None."""
+        if (0 < x < 288) and (0 < y < 288):  # CHANGE 288 TO THE BOARD DIMENSIONS
+            row = x // 9 #9 rows and columns; will add a row or col at the grid line
+            col = y // 9
+            coordinate = (row, col)
+            return coordinate
+        return None
 
     def clear(self):
         pass
