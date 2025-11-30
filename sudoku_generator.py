@@ -263,19 +263,61 @@ def generate_sudoku(size, removed):
 
 class Cell:
     def __init__(self, value, row, col, screen):
-        pass
+        #done by natalie!
+        self.value = value
+        self.sketched_value = 0
+        self.row = row
+        self.col = col
+        self.screen = screen
+        self.selected = False
+        
 
     # Constructor for the Cell class
     def set_cell_value(self, value):
-        pass
+        #done by natalie!
+        self.value = value
+        # once we commit the value, clear any sketch
+        self.sketched_value = 0
 
     # Setter for this cell’s value
     def set_sketched_value(self, value):
-        pass
+        #done by natalie!
+        self.sketched_value = value
 
     # Setter for this cell’s sketched value
     def draw(self):
-        pass
+        #done by natalie!
+        width = self.screen.get_width()
+        height = self.screen.get_height()
+        cell_size = min(width, height) // 9
+
+        x = self.col * cell_size
+        y = self.row * cell_size
+        rect = pygame.Rect(x, y, cell_size, cell_size)
+
+        # fill backgroud
+        pygame.draw.rect(self.screen, (255, 255, 255), rect)
+
+        pygame.font.init()
+
+        # draw confirmed value
+        if self.value != 0:
+            font = pygame.font.SysFont(None, int(cell_size * 0.7))
+            text = font.render(str(self.value), True, (0, 0, 0))
+            text_rect = text.get_rect(center=rect.center)
+            self.screen.blit(text, text_rect)
+            
+        elif self.sketched_value != 0:
+            font = pygame.font.SysFont(None, int(cell_size * 0.5))
+            text = font.render(str(self.sketched_value), True, (128, 128, 128))
+            text_rect = text.get_rect()
+            text_rect.topleft = (x + 5, y + 5)
+            self.screen.blit(text, text_rect)
+
+        # outline (red if selected, black otherwise)
+        border_color = (255, 0, 0) if self.selected else (0, 0, 0)
+        pygame.draw.rect(self.screen, border_color, rect, 2)
+
 
     """ Draws this cell, along with the value inside it. If this cell has a nonzero value,
      that value is displayed.Otherwise, no value is displayed in the cell.The cell is outlined red if it is currently selected."""
@@ -331,13 +373,31 @@ class Board:
         # Returns a Boolean value indicating whether the board is full or not.
 
     def update_board(self):
-        pass
-        # Updates the underlying 2D board with the values in all cells.
+        #done by natalie!
+         for height in range(9):
+            for width in range(9):
+                self.board[height][width] = self.cells[height][width].value
+        # updates the underlying 2d board with the values in all cells.
 
     def find_empty(self):
-        pass
+        #done by natalie!
+         # make sure board is in sync with the Cell objects
+        self.update_board()
+
+        for height in range(9):
+            for width in range(9):
+                if self.board[height][width] == 0:
+                    return (height, width)
+        return None
         # Finds an empty cell and returns its row and col as a tuple (x,y)
 
     def check_board(self):
-        pass
-        # Check whether the Sudoku board is solved correctly.
+        #done by natalie!
+        self.update_board()
+
+        # no zeros allowed in a completed board
+        for row in self.board:
+            if 0 in row:
+                return False
+
+        
