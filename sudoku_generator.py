@@ -227,6 +227,7 @@ class SudokuGenerator:
 	Return: None
     '''
 
+    # done by Sara !
     def remove_cells(self):
         removed = 0
         while removed < self.removed_cells:
@@ -325,6 +326,7 @@ class Cell:
 
 class Board:
     # This class represents an entire Sudoku board. A Board object has 81 Cell objects.
+    # done by Sara !
     def __init__(self, width, height, screen, difficulty):
         self.width = width
         self.height = height
@@ -332,10 +334,33 @@ class Board:
         self.difficulty = difficulty
         self.rows = 9
         self.cols = 9
+        self.model = None
+        self.generator = generate_sudoku(9, difficulty)
+        self.position = (0,0)
+        self.cells = [[None] * 9 for cell in range(9)]
+
+        for row in range(9):
+            for col in range(9):
+                self.cells[row][col] = Cell(self.generator[row][col], row, col, screen)
+
 
     # Constructor for the Board class.screen is a window from PyGame.difficulty is a variable to indicate if the user chose easy medium, or hard.
     def draw(self):
-        pass
+        for row in range(self.rows):
+            for col in range(self.col):
+                self.cells[col][row].draw()
+            cell_size = 50
+        for line in range(self.rows + 1):
+            line_width = 1
+            if line % 3 == 0:
+                line_width = 3
+            pygame.draw.line(self.screen, (0,0,0), (line * cell_size, 0), (line * cell_size, cell_size * self.cols), line_width)
+
+        for line in range (self.cols + 1):
+            line_width = 1
+            if line % 3 == 0:
+                line_width = 3
+            pygame.draw.line(self.screen, (0,0,0), (0, line * cell_size), (cell_size * self.rows, line * cell_size), line_width)
         # Draws an outline of the Sudoku grid, with bold lines to delineate the 3x3 boxes .Draws every cell on this board.
 
     def select(self, row, col):
@@ -357,7 +382,11 @@ class Board:
         # Clears the value cell. Note that the user can only remove the cell values and sketched values that are filled by themselves.
 
     def sketch(self, value):
-        pass
+        # done by Sara !
+        row = self.position[0]
+        col = self.position[1]
+        if self.cells[row][col].value == 0:
+            self.cells[row][col].set_sketched_value(value)
         # Sets the sketched value of the current selected cell equal to the user entered value. It will be displayed at the top left corner of the cell using the draw() function.
 
     def place_number(self, value):
