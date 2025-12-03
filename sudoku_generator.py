@@ -82,7 +82,7 @@ class SudokuGenerator:
 
     # Done by Taliya!
     def valid_in_col(self, col, num):
-        for row in self.board:
+        for row in range(self.row_length):
             if num == self.board[row][col]: #checks the specific col in every row
                 return False
         return True
@@ -102,9 +102,9 @@ class SudokuGenerator:
 
     # Done by Taliya!
     def valid_in_box(self, row_start, col_start, num):
-        for row in self.board[row_start:row_start + 3]: #parses through row_start to 2 rows after
-            for box in row[col_start:col_start + 3]: #goes through every box within the col parameter
-                if num == box:
+        for row in range(row_start, row_start + 3): #parses through row_start to 2 rows after
+            for box in range(col_start, col_start + 3): #goes through every box within the col parameter
+                if num == self.board[row][box]:
                     return False
         return True
 
@@ -121,15 +121,9 @@ class SudokuGenerator:
 
     # Done by Taliya!
     def is_valid(self, row, col, num):
-        row_valid = self.valid_in_row(row, num)
-        col_valid = self.valid_in_col(col, num)
-        row_start = row - (row % 3) #uses mod to see how for the given row is from row_start
-        col_start = col - (col % 3) #same method for finding col_start
-        box_valid = self.valid_in_box(row_start, col_start, num)
-        if row_valid and col_valid and box_valid: #if all return True, then it's valid
-            return True
-        else:
-            return False
+        row_start = (row //self.box_length) * self.box_length #int division to see which box it's in
+        col_start = (col //self.box_length) * self.box_length
+        return self.valid_in_row(row, num) and self.valid_in_col(col, num) and self.valid_in_box(row_start, col_start, num)
 
     '''
     Fills the specified 3x3 box with values
@@ -356,28 +350,23 @@ class Board:
     # Done by Taliya!
     def select(self, row, col):
         # Marks the cell at (row, col) in the board as the current selected cell. Once a cell has been selected, the user can edit its value or sketched value.
-        old_row, old_col = self.position
-        self.cells[old_row][old_col].selected = False
-        self.cells[row][col].selected = True #goes to the Cell class to change the selected status
+        self.cells[self.position[0]][self.position[1]].selected = False #changes the old selected cell
+        self.position = (row, col) #sets the new position
+        self.cells[row][col].selected = True
 
     # Done by Taliya!
     def click(self, x, y):
         # If a tuple of (x,y) coordinates is within the displayed board,this function returns a tuple of the (row, col) of the cell which was clicked. Otherwise, this function returns None.
-        if (0 < self.x < 255) and (0 < self.y < 255):
-            row = self.x // 9 #9 rows and columns; will add a row or col at the grid line
-            col = self.y // 9
-            coordinate = (row, col)
-            self.position = coordinate #updates the internal board location tracker???
-            return coordinate
-        return None
+        row = min(max(y // SQUARE_SIZE, 0), BOARD_SIZE - 1) #Checks if the click happened within the board
+        col = min(max(x // SQUARE_SIZE, 0), BOARD_SIZE - 1)
+        return row, col
 
     # Done by Taliya!
     def clear(self):
         # Clears the value cell. Note that the user can only remove the cell values and sketched values that are filled by themselves.
         row, col = self.position
-        if self.cells[row][col].sketched_value != 0: #not sure how to check if the set value was og or not
-            self.cells[row][col].sketched_value = 0
-            self.cells[row][col].value = 0
+        if self.cells[row][col].value == 0:
+            self.cells[row][col].temp = 0
 
 
     def sketch(self, value):
