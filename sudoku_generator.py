@@ -268,58 +268,46 @@ class Cell:
     def __init__(self, value, row, col, screen):
         #done by natalie!
         self.value = value
-        self.sketched_value = 0
+        self.temp = 0
         self.row = row
         self.col = col
         self.screen = screen
         self.selected = False
+        self.is_fixed = value != 0
+
         
 
     # Constructor for the Cell class
     def set_cell_value(self, value):
         #done by natalie!
         self.value = value
-        # once we commit the value, clear any sketch
-        self.sketched_value = 0
+        self.temp = 0
 
     # Setter for this cell’s value
     def set_sketched_value(self, value):
         #done by natalie!
-        self.sketched_value = value
+        self.temp = value
 
     # Setter for this cell’s sketched value
     def draw(self):
         #done by natalie!
-        width = self.screen.get_width()
-        height = self.screen.get_height()
-        cell_size = min(width, height) // 9
+        num_font = pygame.font.SysFont('Comic Sans MS', 40)
+        x = self.col * SQUARE_SIZE
+        y = self.row * SQUARE_SIZE
+        color = (255, 192, 203)
+        if self.selected:
+            if self.value == 0:
+                color = (255, 172, 183)
+            else:
+                color = (255, 105, 180)
+        pygame.draw.rect(self.screen, color, (x, y, SQUARE_SIZE, SQUARE_SIZE))
+        if self.temp != 0 and self.value == 0:
+            text = num_font.render(str(self.temp), True, (128, 128, 128))
+            self.screen.blit(text, (x + 5, y + 5))
+        elif self.value != 0:
+            text = num_font.render(str(self.value), True, (0, 0, 0))
+            self.screen.blit(text, (x + (SQUARE_SIZE - text.get_width()) / 2, y + (SQUARE_SIZE - text.get_height()) / 2))
 
-        x = self.col * cell_size
-        y = self.row * cell_size
-        rect = pygame.Rect(x, y, cell_size, cell_size)
-
-        # fill background
-        pygame.draw.rect(self.screen, (255, 255, 255), rect)
-
-        pygame.font.init()
-
-        # draw confirmed value
-        if self.value != 0:
-            font = pygame.font.SysFont(None, int(cell_size * 0.7))
-            text = font.render(str(self.value), True, (0, 0, 0))
-            text_rect = text.get_rect(center=rect.center)
-            self.screen.blit(text, text_rect)
-            
-        elif self.sketched_value != 0:
-            font = pygame.font.SysFont(None, int(cell_size * 0.5))
-            text = font.render(str(self.sketched_value), True, (128, 128, 128))
-            text_rect = text.get_rect()
-            text_rect.topleft = (x + 5, y + 5)
-            self.screen.blit(text, text_rect)
-
-        # outline (red if selected, black otherwise)
-        border_color = (255, 0, 0) if self.selected else (0, 0, 0)
-        pygame.draw.rect(self.screen, border_color, rect, 2)
 
 
     """ Draws this cell, along with the value inside it. If this cell has a nonzero value,
@@ -414,30 +402,43 @@ class Board:
 
     def update_board(self):
         #done by natalie!
-         for height in range(9):
-            for width in range(9):
-                self.board[height][width] = self.cells[height][width].value
-        # updates the underlying 2d board with the values in all cells.
+        self.board = [[cell.value for cell in row] for row in self.cells]
+
 
     def find_empty(self):
         #done by natalie!
-         # make sure board is in sync with the Cell objects
         self.update_board()
-
-        for height in range(9):
-            for width in range(9):
-                if self.board[height][width] == 0:
-                    return (height, width)
+        for r in range(BOARD_SIZE):
+            for c in range(BOARD_SIZE):
+                if self.board[r][c] == 0:
+                    return r, c
         return None
-        # Finds an empty cell and returns its row and col as a tuple (x,y)
+
 
     def check_board(self):
         #done by natalie!
-        self.update_board()
+       self.update_board()
+       for i in range(BOARD_SIZE):
+           nums_row = [0] * (BOARD_SIZE + 1)
+           nums_col = [0] * (BOARD_SIZE + 1)
+           for j in range(BOARD_SIZE):
+               n_row = self.board[i][j]
+               n_col = self.board[j][i]
+               if nums_row[n_row] or nums_col[n_col]:
+                   return False
+               nums_row[n_row] = nums_col[n_col] = 1
 
-        # no zeros allowed in a completed board
-        for row in self.board:
-            if 0 in row:
-                return False
+
+       for box_row in range(0, BOARD_SIZE, 3):
+           for box_col in range(0, BOARD_SIZE, 3):
+               nums_box = [0] * (BOARD_SIZE + 1)
+               for r in range(box_row, box_row + 3):
+                   for c in range(box_col, box_col + 3):
+                       n = self.board[r][c]
+                       if nums_box[n]:
+                           return False
+                       nums_box[n] = 1
+       return True
+ 
 
         
