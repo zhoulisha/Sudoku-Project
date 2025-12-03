@@ -5,8 +5,10 @@ This was adapted from a GeeksforGeeks article "Program for Sudoku Generator" by 
 https://www.geeksforgeeks.org/program-sudoku-generator/
 
 """
+
 BOARD_SIZE = 9
 SQUARE_SIZE = 50
+
 
 class SudokuGenerator:
     '''
@@ -30,12 +32,9 @@ class SudokuGenerator:
     def __init__(self, row_length, removed_cells):
         self.row_length = row_length
         self.removed_cells = removed_cells
-<<<<<<< Updated upstream
-        self.board = [[0 for col in range(row_length)] for row in range(row_length)]
-=======
         self.board = [[0] * row_length for _ in range(row_length)]
->>>>>>> Stashed changes
         self.box_length = int(math.sqrt(row_length))
+
     '''
 	Returns a 2D python list of numbers which represents the board
 
@@ -237,19 +236,11 @@ class SudokuGenerator:
     def remove_cells(self):
         count = self.removed_cells
         while count > 0:
-<<<<<<< Updated upstream
-           row = random.randint(0, self.row_length - 1)
-           col = random.randint(0, self.row_length - 1)
-           if self.board[row][col] != 0:
-               self.board[row][col] = 0
-               count -= 1
-=======
             row = random.randint(0, self.row_length - 1)
             col = random.randint(0, self.row_length - 1)
             if self.board[row][col] != 0:
                 self.board[row][col] = 0
                 count -= 1
->>>>>>> Stashed changes
 
 
 '''
@@ -339,18 +330,8 @@ class Board:
         self.position = (0, 0)
         self.cells = [[Cell(self.generator[r][c], r, c, screen) for c in range(BOARD_SIZE)] for r in range(BOARD_SIZE)]
 
-
     # Constructor for the Board class.screen is a window from PyGame.difficulty is a variable to indicate if the user chose easy medium, or hard.
     def draw(self):
-<<<<<<< Updated upstream
-       for row in self.cells:
-           for cell in row:
-               cell.draw()
-       for i in range(self.rows + 1):
-           width = 3 if i % 3 == 0 else 1
-           pygame.draw.line(self.screen, (0, 0, 0), (i * SQUARE_SIZE, 0), (i * SQUARE_SIZE, BOARD_SIZE * SQUARE_SIZE), width)
-           pygame.draw.line(self.screen, (0, 0, 0), (0, i * SQUARE_SIZE), (BOARD_SIZE * SQUARE_SIZE, i * SQUARE_SIZE), width)
-=======
         for row in self.cells:
             for cell in row:
                 cell.draw()
@@ -360,7 +341,7 @@ class Board:
                              width)
             pygame.draw.line(self.screen, (0, 0, 0), (0, i * SQUARE_SIZE), (BOARD_SIZE * SQUARE_SIZE, i * SQUARE_SIZE),
                              width)
->>>>>>> Stashed changes
+
         # Draws an outline of the Sudoku grid, with bold lines to delineate the 3x3 boxes .Draws every cell on this board.
 
     # Done by Taliya!
@@ -385,14 +366,10 @@ class Board:
             self.cells[row][col].temp = 0
 
     def sketch(self, value):
-        # done by Sara !
         row, col = self.position
         if self.cells[row][col].value == 0:
-<<<<<<< Updated upstream
-           self.cells[row][col].temp = value
-=======
             self.cells[row][col].temp = value
->>>>>>> Stashed changes
+
         # Sets the sketched value of the current selected cell equal to the user entered value. It will be displayed at the top left corner of the cell using the draw() function.
 
     def place_number(self, value):
