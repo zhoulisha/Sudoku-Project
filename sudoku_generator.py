@@ -349,7 +349,7 @@ class Board:
     # Constructor for the Board class.screen is a window from PyGame.difficulty is a variable to indicate if the user chose easy medium, or hard.
     def draw(self):
         for row in range(self.rows):
-            for col in range(self.col):
+            for col in range(self.cols):
                 self.cells[col][row].draw()
             cell_size = 50
         for line in range(self.rows + 1):
