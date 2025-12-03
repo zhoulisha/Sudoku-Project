@@ -30,7 +30,11 @@ class SudokuGenerator:
     def __init__(self, row_length, removed_cells):
         self.row_length = row_length
         self.removed_cells = removed_cells
+<<<<<<< Updated upstream
         self.board = [[0 for col in range(row_length)] for row in range(row_length)]
+=======
+        self.board = [[0] * row_length for _ in range(row_length)]
+>>>>>>> Stashed changes
         self.box_length = int(math.sqrt(row_length))
     '''
 	Returns a 2D python list of numbers which represents the board
@@ -38,9 +42,9 @@ class SudokuGenerator:
 	Parameters: None
 	Return: list[list]
     '''
-
+    #done by Sara!
     def get_board(self):
-       return self.board
+        return self.board
 
     '''
 	Displays the board to the console
@@ -50,6 +54,7 @@ class SudokuGenerator:
 	Return: None
     '''
 
+    # done by Sara!
     def print_board(self):
         for i in range(9):
             print(self.board[i])
@@ -64,9 +69,10 @@ class SudokuGenerator:
 
 	Return: boolean
     '''
-    #Done by Taliya!
+
+    # Done by Taliya!
     def valid_in_row(self, row, num):
-        if num in self.board[row]: #parses through the specific row
+        if num in self.board[row]:  # parses through the specific row
             return False
         return True
 
@@ -84,7 +90,7 @@ class SudokuGenerator:
     # Done by Taliya!
     def valid_in_col(self, col, num):
         for row in range(self.row_length):
-            if num == self.board[row][col]: #checks the specific col in every row
+            if num == self.board[row][col]:  # checks the specific col in every row
                 return False
         return True
 
@@ -103,8 +109,8 @@ class SudokuGenerator:
 
     # Done by Taliya!
     def valid_in_box(self, row_start, col_start, num):
-        for row in range(row_start, row_start + 3): #parses through row_start to 2 rows after
-            for box in range(col_start, col_start + 3): #goes through every box within the col parameter
+        for row in range(row_start, row_start + 3):  # parses through row_start to 2 rows after
+            for box in range(col_start, col_start + 3):  # goes through every box within the col parameter
                 if num == self.board[row][box]:
                     return False
         return True
@@ -122,9 +128,10 @@ class SudokuGenerator:
 
     # Done by Taliya!
     def is_valid(self, row, col, num):
-        row_start = (row //self.box_length) * self.box_length #int division to see which box it's in
-        col_start = (col //self.box_length) * self.box_length
-        return self.valid_in_row(row, num) and self.valid_in_col(col, num) and self.valid_in_box(row_start, col_start, num)
+        row_start = (row // self.box_length) * self.box_length  # int division to see which box it's in
+        col_start = (col // self.box_length) * self.box_length
+        return self.valid_in_row(row, num) and self.valid_in_col(col, num) and self.valid_in_box(row_start, col_start,
+                                                                                                 num)
 
     '''
     Fills the specified 3x3 box with values
@@ -142,10 +149,10 @@ class SudokuGenerator:
         nums = list(range(1, self.row_length + 1))
         random.shuffle(nums)
         index = 0
-        for r in range(3): #loops through 3 rows
-            for c in range(3): #loops through 3 columns
-                self.board[row_start + r][col_start + c] = nums[index] #places the next number into the correct spot
-                index += 1 #moves onto the next
+        for r in range(3):  # loops through 3 rows
+            for c in range(3):  # loops through 3 columns
+                self.board[row_start + r][col_start + c] = nums[index]  # places the next number into the correct spot
+                index += 1  # moves onto the next
 
     '''
     Fills the three boxes along the main diagonal of the board
@@ -230,11 +237,19 @@ class SudokuGenerator:
     def remove_cells(self):
         count = self.removed_cells
         while count > 0:
+<<<<<<< Updated upstream
            row = random.randint(0, self.row_length - 1)
            col = random.randint(0, self.row_length - 1)
            if self.board[row][col] != 0:
                self.board[row][col] = 0
                count -= 1
+=======
+            row = random.randint(0, self.row_length - 1)
+            col = random.randint(0, self.row_length - 1)
+            if self.board[row][col] != 0:
+                self.board[row][col] = 0
+                count -= 1
+>>>>>>> Stashed changes
 
 
 '''
@@ -253,6 +268,7 @@ removed is the number of cells to clear (set to 0)
 Return: list[list] (a 2D Python list to represent the board)
 '''
 
+
 def generate_sudoku(size, removed):
     sudoku = SudokuGenerator(size, removed)
     sudoku.fill_values()
@@ -261,9 +277,10 @@ def generate_sudoku(size, removed):
     board = sudoku.get_board()
     return board
 
+
 class Cell:
     def __init__(self, value, row, col, screen):
-        #done by natalie!
+        # done by natalie!
         self.value = value
         self.temp = 0
         self.row = row
@@ -272,22 +289,20 @@ class Cell:
         self.selected = False
         self.is_fixed = value != 0
 
-        
-
     # Constructor for the Cell class
     def set_cell_value(self, value):
-        #done by natalie!
+        # done by natalie!
         self.value = value
         self.temp = 0
 
     # Setter for this cell’s value
     def set_sketched_value(self, value):
-        #done by natalie!
+        # done by natalie!
         self.temp = value
 
     # Setter for this cell’s sketched value
     def draw(self):
-        #done by natalie!
+        # done by natalie!
         num_font = pygame.font.SysFont('Comic Sans MS', 40)
         x = self.col * SQUARE_SIZE
         y = self.row * SQUARE_SIZE
@@ -303,9 +318,8 @@ class Cell:
             self.screen.blit(text, (x + 5, y + 5))
         elif self.value != 0:
             text = num_font.render(str(self.value), True, (0, 0, 0))
-            self.screen.blit(text, (x + (SQUARE_SIZE - text.get_width()) / 2, y + (SQUARE_SIZE - text.get_height()) / 2))
-
-
+            self.screen.blit(text,
+                             (x + (SQUARE_SIZE - text.get_width()) / 2, y + (SQUARE_SIZE - text.get_height()) / 2))
 
     """ Draws this cell, along with the value inside it. If this cell has a nonzero value,
      that value is displayed.Otherwise, no value is displayed in the cell.The cell is outlined red if it is currently selected."""
@@ -328,6 +342,7 @@ class Board:
 
     # Constructor for the Board class.screen is a window from PyGame.difficulty is a variable to indicate if the user chose easy medium, or hard.
     def draw(self):
+<<<<<<< Updated upstream
        for row in self.cells:
            for cell in row:
                cell.draw()
@@ -335,19 +350,30 @@ class Board:
            width = 3 if i % 3 == 0 else 1
            pygame.draw.line(self.screen, (0, 0, 0), (i * SQUARE_SIZE, 0), (i * SQUARE_SIZE, BOARD_SIZE * SQUARE_SIZE), width)
            pygame.draw.line(self.screen, (0, 0, 0), (0, i * SQUARE_SIZE), (BOARD_SIZE * SQUARE_SIZE, i * SQUARE_SIZE), width)
+=======
+        for row in self.cells:
+            for cell in row:
+                cell.draw()
+        for i in range(self.rows + 1):
+            width = 3 if i % 3 == 0 else 1
+            pygame.draw.line(self.screen, (0, 0, 0), (i * SQUARE_SIZE, 0), (i * SQUARE_SIZE, BOARD_SIZE * SQUARE_SIZE),
+                             width)
+            pygame.draw.line(self.screen, (0, 0, 0), (0, i * SQUARE_SIZE), (BOARD_SIZE * SQUARE_SIZE, i * SQUARE_SIZE),
+                             width)
+>>>>>>> Stashed changes
         # Draws an outline of the Sudoku grid, with bold lines to delineate the 3x3 boxes .Draws every cell on this board.
 
     # Done by Taliya!
     def select(self, row, col):
         # Marks the cell at (row, col) in the board as the current selected cell. Once a cell has been selected, the user can edit its value or sketched value.
-        self.cells[self.position[0]][self.position[1]].selected = False #changes the old selected cell
-        self.position = (row, col) #sets the new position
+        self.cells[self.position[0]][self.position[1]].selected = False  # changes the old selected cell
+        self.position = (row, col)  # sets the new position
         self.cells[row][col].selected = True
 
     # Done by Taliya!
     def click(self, x, y):
         # If a tuple of (x,y) coordinates is within the displayed board,this function returns a tuple of the (row, col) of the cell which was clicked. Otherwise, this function returns None.
-        row = min(max(y // SQUARE_SIZE, 0), BOARD_SIZE - 1) #Checks if the click happened within the board
+        row = min(max(y // SQUARE_SIZE, 0), BOARD_SIZE - 1)  # Checks if the click happened within the board
         col = min(max(x // SQUARE_SIZE, 0), BOARD_SIZE - 1)
         return row, col
 
@@ -358,12 +384,15 @@ class Board:
         if self.cells[row][col].value == 0:
             self.cells[row][col].temp = 0
 
-
     def sketch(self, value):
         # done by Sara !
         row, col = self.position
         if self.cells[row][col].value == 0:
+<<<<<<< Updated upstream
            self.cells[row][col].temp = value
+=======
+            self.cells[row][col].temp = value
+>>>>>>> Stashed changes
         # Sets the sketched value of the current selected cell equal to the user entered value. It will be displayed at the top left corner of the cell using the draw() function.
 
     def place_number(self, value):
@@ -393,12 +422,11 @@ class Board:
     # Returns a Boolean value indicating whether the board is full or not.
 
     def update_board(self):
-        #done by natalie!
+        # done by natalie!
         self.board = [[cell.value for cell in row] for row in self.cells]
 
-
     def find_empty(self):
-        #done by natalie!
+        # done by natalie!
         self.update_board()
         for r in range(BOARD_SIZE):
             for c in range(BOARD_SIZE):
@@ -406,31 +434,28 @@ class Board:
                     return r, c
         return None
 
-
     def check_board(self):
-        #done by natalie!
-       self.update_board()
-       for i in range(BOARD_SIZE):
-           nums_row = [0] * (BOARD_SIZE + 1)
-           nums_col = [0] * (BOARD_SIZE + 1)
-           for j in range(BOARD_SIZE):
-               n_row = self.board[i][j]
-               n_col = self.board[j][i]
-               if nums_row[n_row] or nums_col[n_col]:
-                   return False
-               nums_row[n_row] = nums_col[n_col] = 1
+        # done by natalie!
+        self.update_board()
+        for i in range(BOARD_SIZE):
+            nums_row = [0] * (BOARD_SIZE + 1)
+            nums_col = [0] * (BOARD_SIZE + 1)
+            for j in range(BOARD_SIZE):
+                n_row = self.board[i][j]
+                n_col = self.board[j][i]
+                if nums_row[n_row] or nums_col[n_col]:
+                    return False
+                nums_row[n_row] = nums_col[n_col] = 1
+
+        for box_row in range(0, BOARD_SIZE, 3):
+            for box_col in range(0, BOARD_SIZE, 3):
+                nums_box = [0] * (BOARD_SIZE + 1)
+                for r in range(box_row, box_row + 3):
+                    for c in range(box_col, box_col + 3):
+                        n = self.board[r][c]
+                        if nums_box[n]:
+                            return False
+                        nums_box[n] = 1
+        return True
 
 
-       for box_row in range(0, BOARD_SIZE, 3):
-           for box_col in range(0, BOARD_SIZE, 3):
-               nums_box = [0] * (BOARD_SIZE + 1)
-               for r in range(box_row, box_row + 3):
-                   for c in range(box_col, box_col + 3):
-                       n = self.board[r][c]
-                       if nums_box[n]:
-                           return False
-                       nums_box[n] = 1
-       return True
- 
-
-        
