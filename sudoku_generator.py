@@ -137,6 +137,7 @@ class SudokuGenerator:
     '''
 
     def fill_box(self, row_start, col_start):
+        #done by Addy
         nums = list(range(1, self.row_length + 1))
         random.shuffle(nums)
         index = 0
@@ -154,6 +155,7 @@ class SudokuGenerator:
     '''
 
     def fill_diagonal(self):
+        #done by Addy
         for i in range(0, self.row_length, self.box_length):
             self.fill_box(i, i)
 
@@ -331,7 +333,7 @@ class Board:
     # Constructor for the Board class.screen is a window from PyGame.difficulty is a variable to indicate if the user chose easy medium, or hard.
     def draw(self):
         for row in range(self.rows):
-            for col in range(self.cols):
+            for col in range(self.col):
                 self.cells[col][row].draw()
             cell_size = 50
         for line in range(self.rows + 1):
@@ -378,16 +380,30 @@ class Board:
         # Sets the sketched value of the current selected cell equal to the user entered value. It will be displayed at the top left corner of the cell using the draw() function.
 
     def place_number(self, value):
-        pass
-        # Sets the value of the current selected cell equal to the user entered value. Called when the user presses the Enter key.
-
+        #done by Addy
+        row, col = self.position
+        cell = self.cells[row][col]
+        if cell.value == 0:
+            cell.set_cell_value(cell.temp)
+         # Sets the value of the current selected cell equal to the user entered value. Called when the user presses the Enter key.
+    
     def reset_to_original(self):
-        pass
+        #done by Addy
+        for row in range(Board):
+            for col in range(Board):
+                original = self.generator[row][col]
+                self.cells[row][col].value = self.generator[row][col]
+                self.cells[row][col].temp = 0
         # Resets all cells in the board to their original values(0 if cleared, otherwise the corresponding digit).
 
     def is_full(self):
-        pass
-        # Returns a Boolean value indicating whether the board is full or not.
+        #done by Addy
+        for row in range(9):
+            for col in range(9):
+                if self.cells[row][col].value == 0:
+                    return False
+        return True
+    # Returns a Boolean value indicating whether the board is full or not.
 
     def update_board(self):
         #done by natalie!
