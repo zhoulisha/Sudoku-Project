@@ -22,8 +22,14 @@ class SudokuGenerator:
 	Return:
 	None
     '''
-    def __init__(self, row_length, removed_cells):
-        pass
+    def __init__(self: object, row_length: int, removed_cells: int) -> None:
+        self.row_length = row_length
+        self.removed_cells = removed_cells
+
+        # generating a full board
+        self.board = [[0 for j in range(row_length)] for i in range(self.row_length)]
+        self.box_length = int(math.sqrt(row_length))
+
 
     '''
 	Returns a 2D python list of numbers which represents the board
@@ -31,8 +37,8 @@ class SudokuGenerator:
 	Parameters: None
 	Return: list[list]
     '''
-    def get_board(self):
-        pass
+    def get_board(self: object) -> list[list]:
+        return self.board
 
     '''
 	Displays the board to the console
@@ -41,8 +47,11 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
-    def print_board(self):
-        pass
+    def print_board(self: object) -> None:
+        print()
+        for row in self.board:
+            print("   ".join(str(num) if num is not None else '.' for num in row))
+            print()
 
     '''
 	Determines if num is contained in the specified row (horizontal) of the board
@@ -54,8 +63,12 @@ class SudokuGenerator:
 	
 	Return: boolean
     '''
-    def valid_in_row(self, row, num):
-        pass
+    def valid_in_row(self: object, row: int, num: int) -> bool:
+        
+        if num in self.board[row]:
+            return False
+        
+        return True
 
     '''
 	Determines if num is contained in the specified column (vertical) of the board
@@ -67,8 +80,13 @@ class SudokuGenerator:
 	
 	Return: boolean
     '''
-    def valid_in_col(self, col, num):
-        pass
+    def valid_in_col(self: object, col: int, num: int) -> bool:
+        
+        for i in range(self.row_length):
+            if self.board[i][col] == num:
+                return False
+        
+        return True
 
     '''
 	Determines if num is contained in the 3x3 box specified on the board
@@ -82,8 +100,13 @@ class SudokuGenerator:
 
 	Return: boolean
     '''
-    def valid_in_box(self, row_start, col_start, num):
-        pass
+    def valid_in_box(self: object, row_start: int, col_start: int, num: int) -> bool:
+        
+        for i in range(row_start, row_start + 3):
+            for j in range(col_start, col_start + 3):
+                if num == self.board[i][j]:
+                    return False
+        return True
     
     '''
     Determines if it is valid to enter num at (row, col) in the board
@@ -95,8 +118,24 @@ class SudokuGenerator:
 
 	Return: boolean
     '''
-    def is_valid(self, row, col, num):
-        pass
+    def is_valid(self: object, row: int, col: int, num: int) -> bool:
+
+        if num in self.board[row]:
+            return False
+        
+        for i in range(9):
+            if self.board[i][col] == num:
+                return False
+          
+        for j in range(3):
+            for k in range(3):
+                if self.board[(row - row % 3) + j][(col - col % 3)+ k] == num:
+                        return False
+    
+        return True 
+
+     
+
 
     '''
     Fills the specified 3x3 box with values
@@ -108,8 +147,17 @@ class SudokuGenerator:
 
 	Return: None
     '''
-    def fill_box(self, row_start, col_start):
-        pass
+    def fill_box(self: object, row_start: int, col_start: int) -> None:
+       for i in range(row_start, row_start + 3):
+            for j in range(col_start, col_start + 3):
+                availableNumbers = []
+                for num in range(1, 10):
+                    if self.valid_in_box(row_start, col_start, num):
+                        availableNumbers.append(num)
+                num = random.choice(availableNumbers)
+                self.board[i][j] = num
+
+
     
     '''
     Fills the three boxes along the main diagonal of the board
@@ -118,8 +166,9 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
-    def fill_diagonal(self):
-        pass
+    def fill_diagonal(self: object):
+        for i in range(0, self.row_length, 3):
+            self.fill_box(i, i)
 
     '''
     DO NOT CHANGE
@@ -133,7 +182,7 @@ class SudokuGenerator:
 	Return:
 	boolean (whether or not we could solve the board)
     '''
-    def fill_remaining(self, row, col):
+    def fill_remaining(self: object, row: int, col: int) -> bool:
         if (col >= self.row_length and row < self.row_length - 1):
             row += 1
             col = 0
@@ -168,7 +217,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
-    def fill_values(self):
+    def fill_values(self: object) -> None:
         self.fill_diagonal()
         self.fill_remaining(0, self.box_length)
 
@@ -184,8 +233,11 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
-    def remove_cells(self):
-        pass
+    def remove_cells(self: object) -> None:
+        for _ in range(self.removed_cells):
+            # indicies 0-8
+            i, j = [random.randint(0, self.row_length - 1) for i in range(2)]
+            self.board[i][j] = 0
 
 '''
 DO NOT CHANGE
@@ -202,10 +254,25 @@ removed is the number of cells to clear (set to 0)
 
 Return: list[list] (a 2D Python list to represent the board)
 '''
-def generate_sudoku(size, removed):
+def generate_sudoku(size: int, removed: int) -> list[list]:
     sudoku = SudokuGenerator(size, removed)
     sudoku.fill_values()
     board = sudoku.get_board()
     sudoku.remove_cells()
     board = sudoku.get_board()
     return board
+
+
+
+# for dev purposes::
+if __name__ == '__main__':
+    sudoku = SudokuGenerator(9, 50)
+    sudoku.fill_values()
+    board = sudoku.get_board()
+    sudoku.remove_cells()
+    board = sudoku.get_board()
+    sudoku.print_board()
+
+    
+
+   
