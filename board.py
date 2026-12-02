@@ -17,6 +17,11 @@ class Board:
             self.removed_cells = 40
         elif difficulty == "hard":
             self.removed_cells = 50
+        gen = SudokuGenerator(9, self.removed_cells)
+        gen.fill_values()
+        self.solution = [row[:] for row in gen.get_board()]
+        gen.remove_cells()
+        self.board = gen.get_board()
 
     def draw(self):
         """Draw the grid lines and every cell"""
