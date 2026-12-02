@@ -1,0 +1,57 @@
+import pygame
+from sudoku_generator import SudokuGenerator
+
+class Board:
+    """Represents the sudoku board. A 9x9 grid of cells plus logic for playing"""
+
+    def __init__(self, width, height, screen, difficulty):
+        """Creates a board for the chosen difficulty. Stores the settings, generates the puzzle, and builds the 81 cells"""
+        self.width = width
+        self.height = height
+        self.screen = screen
+        self.difficulty = difficulty
+        self.selected = None        #no cell is selected until the player clicks one
+
+    def draw(self):
+        """Draw the grid lines and every cell"""
+        pass
+
+    def select(self, row, col):
+        """Mark the cell at (row, col) as selected cell"""
+        pass
+
+    def click(self, x, y):
+        """Return the (row,col) of clicked cell, or None if (x,y) outside the board"""
+        pass
+
+    def clear(self):
+        """Clears the selected cells value and sketch only if player has filled it in"""
+        pass
+
+    def sketch(self, value):
+        """Set the chosen cells sketched value if it is editable"""
+        pass
+
+    def place_number(self, value):
+        """Set the chosen cells value if it is editable"""
+        pass
+
+    def reset_to_original(self):
+        """Resets every cell the player filled in back to empty"""
+        pass
+
+    def is_full(self):
+        """Return True if no cell is empty, otherwise False"""
+        pass
+
+    def update_board(self):
+        """Copy every cell value into the 2D board list"""
+        pass
+
+    def find_empty(self):
+        """Return the (row, col) of the first empty cell, or None if no empty cell"""
+        pass
+
+    def check_board(self):
+        """Return True if every row, column and 3x3 box contains 1-9 exactly once"""
+        pass
