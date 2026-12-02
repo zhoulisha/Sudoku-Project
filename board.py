@@ -53,7 +53,11 @@ class Board:
 
     def is_full(self):
         """Return True if no cell is empty, otherwise False"""
-        pass
+        for row in self.cells:
+            for cell in row:
+                if cell.value == 0:
+                    return False
+        return True
 
     def update_board(self):
         """Copy every cell value into the 2D board list"""
