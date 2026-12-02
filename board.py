@@ -10,7 +10,13 @@ class Board:
         self.height = height
         self.screen = screen
         self.difficulty = difficulty
-        self.selected = None        #no cell is selected until the player clicks one
+        self.selected = None        # no cell is selected until the player clicks one
+        if difficulty == "easy":
+            self.removed_cells = 30
+        elif difficulty == "medium":
+            self.removed_cells = 40
+        elif difficulty == "hard":
+            self.removed_cells = 50
 
     def draw(self):
         """Draw the grid lines and every cell"""
