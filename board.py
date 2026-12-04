@@ -84,5 +84,13 @@ class Board:
             column = [self.board[row][col] for row in range(9)]
             if sorted(column) != [1,2,3,4,5,6,7,8,9]:
                 return False
+        for start_row in range(0, 9, 3):
+            for start_col in range(0, 9, 3):
+                box = []
+                for r in range(start_row, start_row + 3):
+                    for c in range(start_col, start_col + 3):
+                        box.append(self.board[r][c])
+                if sorted(box) != [1,2,3,4,5,6,7,8,9]:
+                    return False
         return True
 
