@@ -37,7 +37,9 @@ class Board:
 
     def clear(self):
         """Clears the selected cells value and sketch only if player has filled it in"""
-        pass
+        if self.selected is not None and self.selected.editable:
+            self.selected.set_cell_value(0)
+            self.selected.set_sketched_value(0)
 
     def sketch(self, value):
         """Set the chosen cells sketched value if it is editable"""
