@@ -17,6 +17,11 @@ class Board:
             self.removed_cells = 40
         elif difficulty == "hard":
             self.removed_cells = 50
+        gen = SudokuGenerator(9, self.removed_cells)
+        gen.fill_values()
+        self.solution = [row[:] for row in gen.get_board()]
+        gen.remove_cells()
+        self.board = gen.get_board()
 
     def draw(self):
         """Draw the grid lines and every cell"""
@@ -32,32 +37,68 @@ class Board:
 
     def clear(self):
         """Clears the selected cells value and sketch only if player has filled it in"""
-        pass
+        if self.selected is not None and self.selected.editable:
+            self.selected.set_cell_value(0)
+            self.selected.set_sketched_value(0)
 
     def sketch(self, value):
         """Set the chosen cells sketched value if it is editable"""
-        pass
+        if self.selected is not None and self.selected.editable:
+            self.selected.set_sketched_value(value)
 
     def place_number(self, value):
         """Set the chosen cells value if it is editable"""
-        pass
+        if self.selected is not None and self.selected.editable:
+            self.selected.set_cell_value(value)
 
     def reset_to_original(self):
         """Resets every cell the player filled in back to empty"""
-        pass
+        for row in self.cells:
+            for cell in row:
+                if cell.editable:
+                    cell.set_cell_value(0)
+                    cell.set_sketched_value(0)
 
     def is_full(self):
         """Return True if no cell is empty, otherwise False"""
-        pass
+        for row in self.cells:
+            for cell in row:
+                if cell.value == 0:
+                    return False
+        return True
 
     def update_board(self):
         """Copy every cell value into the 2D board list"""
-        pass
+        for row in range(9):
+            for col in range(9):
+                self.board[row][col] = self.cells[row][col].value
 
     def find_empty(self):
         """Return the (row, col) of the first empty cell, or None if no empty cell"""
-        pass
+        for row in range(9):
+            for col in range(9):
+                if self.cells[row][col].value == 0:
+                    return (row, col)
+        return None
+
 
     def check_board(self):
         """Return True if every row, column and 3x3 box contains 1-9 exactly once"""
-        pass
+        self.update_board()
+        for row in self.board:
+            if sorted(row) != [1,2,3,4,5,6,7,8,9]:
+                return False
+        for col in range(9):
+            column = [self.board[row][col] for row in range(9)]
+            if sorted(column) != [1,2,3,4,5,6,7,8,9]:
+                return False
+        for start_row in range(0, 9, 3):
+            for start_col in range(0, 9, 3):
+                box = []
+                for r in range(start_row, start_row + 3):
+                    for c in range(start_col, start_col + 3):
+                        box.append(self.board[r][c])
+                if sorted(box) != [1,2,3,4,5,6,7,8,9]:
+                    return False
+        return True
+
