@@ -1,5 +1,6 @@
 import sys
 import pygame
+from board import Board
 
 #default constants
 SCREEN_HEIGHT, SCREEN_WIDTH = 600, 540
@@ -53,6 +54,11 @@ def main():
     medium_button = Button(200, 380, "MEDIUM", screen)
     hard_button = Button(370, 380, "HARD", screen)
     difficulty_buttons = {"easy": easy_button, "medium": medium_button, "hard": hard_button}
+
+    #states
+    game_menu = True
+    game_running = True
+    board = None
 
     while True:
         for event in pygame.event.get():
