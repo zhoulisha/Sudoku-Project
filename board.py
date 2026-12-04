@@ -41,7 +41,8 @@ class Board:
 
     def sketch(self, value):
         """Set the chosen cells sketched value if it is editable"""
-        pass
+        if self.selected is not None and self.selected.editable:
+            self.selected.set_sketched_value(value)
 
     def place_number(self, value):
         """Set the chosen cells value if it is editable"""
