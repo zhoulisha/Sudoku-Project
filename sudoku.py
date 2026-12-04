@@ -18,7 +18,7 @@ def draw_welcome(screen):
     text_render("Select Game Mode", TEXT_COLOR, 40, (SCREEN_WIDTH // 2, 300), screen)
 
 def text_render(text, color, size, pos, screen):
-    font = pygame.font.font(None, size)
+    font = pygame.font.Font(None, size)
     surf = font.render(str(text), True, color)
     screen.blit(surf, surf.get_rect(center=pos))
 
@@ -44,7 +44,10 @@ def main():
     pygame.display.set_caption("Sudoku")
 
     #start screen buttons
-
+    easy_button = Button(30, 380, "EASY", screen)
+    medium_button = Button(200, 380, "MEDIUM", screen)
+    hard_button = Button(370, 380, "HARD", screen)
+    difficulty_buttons = {"easy": easy_button, "medium": medium_button, "hard": hard_button}
 
     while True:
         for event in pygame.event.get():
@@ -52,7 +55,11 @@ def main():
                 pygame.quit()
                 sys.exit()
  
-        screen.fill(BG_COLOR)
+        screen.fill(BACKGROUND_COLOR)
+        draw_welcome(screen)
+        for button in difficulty_buttons.values():
+            button.draw()
+
         pygame.display.update()
         clock.tick(60)
 
