@@ -53,7 +53,11 @@ class Board:
 
     def reset_to_original(self):
         """Resets every cell the player filled in back to empty"""
-        pass
+        for row in self.cells:
+            for cell in row:
+                if cell.editable:
+                    cell.set_cell_value(0)
+                    cell.set_sketched_value(0)
 
     def is_full(self):
         """Return True if no cell is empty, otherwise False"""
