@@ -61,7 +61,9 @@ class Board:
 
     def update_board(self):
         """Copy every cell value into the 2D board list"""
-        pass
+        for row in range(9):
+            for col in range(9):
+                self.board[row][col] = self.cells[row][col].value
 
     def find_empty(self):
         """Return the (row, col) of the first empty cell, or None if no empty cell"""
@@ -74,4 +76,13 @@ class Board:
 
     def check_board(self):
         """Return True if every row, column and 3x3 box contains 1-9 exactly once"""
-        pass
+        self.update_board()
+        for row in self.board:
+            if sorted(row) != [1,2,3,4,5,6,7,8,9]:
+                return False
+        for col in range(9):
+            column = [self.board[row][col] for row in range(9)]
+            if sorted(column) != [1,2,3,4,5,6,7,8,9]:
+                return False
+        return True
+
