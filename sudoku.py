@@ -65,11 +65,22 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+
+            #start screen: pick a difficulty
+            if game_menu and event.type == pygame.MOUSEBUTTONDOWN:
+                for difficulty, button in difficulty_buttons.items():
+                    if button.clickable(event.pos):
+                        board = Board(BOARD_WIDTH, BOARD_HEIGHT, screen, difficulty)
+                        game_menu = False
+                        game_running = True
  
         screen.fill(BACKGROUND_COLOR)
-        draw_welcome(screen)
-        for button in difficulty_buttons.values():
-            button.draw()
+        if game_menu:
+            draw_welcome(screen)
+            for button in difficulty_buttons.values():
+                button.draw()
+        elif game_running:
+            board.draw()
 
         pygame.display.update()
         clock.tick(60)
