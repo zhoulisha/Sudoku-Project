@@ -5,7 +5,8 @@ class Board:
     """Represents the sudoku board. A 9x9 grid of cells plus logic for playing"""
 
     def __init__(self, width, height, screen, difficulty):
-        """Creates a board for the chosen difficulty. Stores the settings, generates the puzzle, and builds the 81 cells"""
+        """Creates a board for the chosen difficulty.
+        Stores the settings, generates the puzzle, and builds the 81 cells"""
         self.width = width
         self.height = height
         self.screen = screen
@@ -19,6 +20,7 @@ class Board:
             self.removed_cells = 50
         gen = SudokuGenerator(9, self.removed_cells)
         gen.fill_values()
+        # copies every row so removing cells later doesn't erase the solution
         self.solution = [row[:] for row in gen.get_board()]
         gen.remove_cells()
         self.board = gen.get_board()
@@ -81,17 +83,19 @@ class Board:
                     return (row, col)
         return None
 
-
     def check_board(self):
         """Return True if every row, column and 3x3 box contains 1-9 exactly once"""
         self.update_board()
+        # all 9 rows must have the numbers 1-9 w/ no repeats
         for row in self.board:
             if sorted(row) != [1,2,3,4,5,6,7,8,9]:
                 return False
+        # same test for the columns but first a column has to be gathered from each row
         for col in range(9):
             column = [self.board[row][col] for row in range(9)]
             if sorted(column) != [1,2,3,4,5,6,7,8,9]:
                 return False
+        # same test for each 3x3 box. Boxes built by stepping by 3, landing on each box's top left corner and going 3 over and 3 down
         for start_row in range(0, 9, 3):
             for start_col in range(0, 9, 3):
                 box = []
