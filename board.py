@@ -46,7 +46,8 @@ class Board:
 
     def place_number(self, value):
         """Set the chosen cells value if it is editable"""
-        pass
+        if self.selected is not None and self.selected.editable:
+            self.selected.set_cell_value(value)
 
     def reset_to_original(self):
         """Resets every cell the player filled in back to empty"""
