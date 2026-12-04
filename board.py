@@ -65,7 +65,12 @@ class Board:
 
     def find_empty(self):
         """Return the (row, col) of the first empty cell, or None if no empty cell"""
-        pass
+        for row in range(9):
+            for col in range(9):
+                if self.cells[row][col].value == 0:
+                    return (row, col)
+        return None
+
 
     def check_board(self):
         """Return True if every row, column and 3x3 box contains 1-9 exactly once"""
