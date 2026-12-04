@@ -5,8 +5,37 @@ import pygame
 SCREEN_HEIGHT, SCREEN_WIDTH = 600, 540
 BOARD_HEIGHT, BOARD_WIDTH = 540, 540
 BUTTON_HEIGHT, BUTTON_WIDTH = 45, 140
+TEXT_COLOR = (255, 255, 255)
+BUTTON_COLOR = (91, 91, 91)
+BUTTON_TEXT_COLOR = (255, 255, 255)
 
-BG_COLOR = (201, 193, 159) # #C9C19F tannish background
+
+BACKGROUND_COLOR = (201, 193, 159) # #C9C19F tannish background
+
+#welcome screen
+def draw_welcome(screen):
+    text_render("Welcome to Sudoku", TEXT_COLOR, 60, (SCREEN_WIDTH // 2, 180), screen)
+    text_render("Select Game Mode", TEXT_COLOR, 40, (SCREEN_WIDTH // 2, 300), screen)
+
+def text_render(text, color, size, pos, screen):
+    font = pygame.font.font(None, size)
+    surf = font.render(str(text), True, color)
+    screen.blit(surf, surf.get_rect(center=pos))
+
+#clickable buttons
+class Button:
+    def __init__(self, x, y, text, screen):
+        self.rect = pygame.Rect(x, y, BUTTON_WIDTH, BUTTON_HEIGHT)
+        self.text = text
+        self.screen = screen
+
+    def draw(self):
+        pygame.draw.rect(self.screen, BUTTON_COLOR, self.rect, border_radius=8)
+        text_render(self.text, BUTTON_TEXT_COLOR, 32, self.rect.center, self.screen)
+
+    def clickable(self, pos):
+        return self.rect.collidepoint(pos)
+    
 
 def main():
     #initializes the window
