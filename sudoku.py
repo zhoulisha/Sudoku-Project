@@ -35,7 +35,6 @@ class Button:
 
     def clickable(self, pos):
         return self.rect.collidepoint(pos)
-    
 
 def main():
     #initializes the window
