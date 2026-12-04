@@ -14,10 +14,12 @@ BACKGROUND_COLOR = (201, 193, 159) # #C9C19F tannish background
 
 #welcome screen
 def draw_welcome(screen):
+    #draws title and subtitles
     text_render("Welcome to Sudoku", TEXT_COLOR, 60, (SCREEN_WIDTH // 2, 180), screen)
     text_render("Select Game Mode", TEXT_COLOR, 40, (SCREEN_WIDTH // 2, 300), screen)
 
 def text_render(text, color, size, pos, screen):
+    #puts text centered at pos
     font = pygame.font.Font(None, size)
     surf = font.render(str(text), True, color)
     screen.blit(surf, surf.get_rect(center=pos))
